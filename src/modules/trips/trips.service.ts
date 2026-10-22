@@ -1,23 +1,8 @@
-import { Controller, Post, Get, Req } from "@nestjs/common";
-import { Request } from "express";
-import { z } from "zod";
+import { Injectable } from "@nestjs/common";
 import { Member, Trip, Prisma } from "@prisma/client";
-import { current, currency, digest, fail, ok } from "../common/http";
-import { Db } from "../infrastructure/db";
-const input = z
-  .strictObject({
-    title: z.string().trim().min(1).max(200),
-    destination: z.string().trim().min(1).max(300),
-    startDate: z.iso.date(),
-    endDate: z.iso.date(),
-    currencyCode: currency,
-    timezone: z
-      .string()
-      .refine(
-        (v) => v === "UTC" || Intl.supportedValuesOf("timeZone").includes(v),
-      ),
-  })
-  .refine((t) => t.startDate <= t.endDate);
+import { digest, fail, ok } from "../../common/http";
+import { Db } from "../../infrastructure/db";
+import { CreateTripDto, ListTripsDto } from "./dto/trips.dto";
 function dto(
   { members, startDate, endDate, ...trip }: Trip & { members: Member[] },
   uid: string,
@@ -39,14 +24,12 @@ function dto(
     },
   };
 }
-@Controller("trips")
-export class Trips {
+
+@Injectable()
+export class TripsService {
   constructor(private db: Db) {}
-  @Post() async create(@Req() r: Request) {
-    const { id: userId } = await current(this.db, r);
-    const key = z.uuid().parse(r.get("Idempotency-Key")),
-      data = input.parse(r.body),
-      hash = digest(JSON.stringify(data));
+  async create(userId: string, key: string, data: CreateTripDto) {
+    const hash = digest(JSON.stringify(data));
     return this.db.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${userId}))`;
       const prior = await tx.replay.findUnique({
@@ -90,11 +73,11 @@ export class Trips {
       return response;
     });
   }
-  @Get(":tripId") async detail(@Req() r: Request) {
-    const { id: userId } = await current(this.db, r);
+
+  async detail(userId: string, id: string) {
     const trip = await this.db.trip.findFirst({
       where: {
-        id: z.uuid().parse(r.params.tripId),
+        id,
         members: { some: { userId } },
       },
       include: { members: true },
@@ -102,17 +85,8 @@ export class Trips {
     if (!trip) fail(404, "NOT_FOUND");
     return ok(dto(trip, userId));
   }
-  @Get() async list(@Req() r: Request) {
-    const { id: userId } = await current(this.db, r);
-    const { limit, cursor, status } = z
-      .strictObject({
-        limit: z.coerce.number().int().min(1).max(100).default(20),
-        cursor: z.uuid().optional(),
-        status: z
-          .enum(["draft", "planning", "in_progress", "completed"])
-          .optional(),
-      })
-      .parse(r.query);
+
+  async list(userId: string, { limit, cursor, status }: ListTripsDto) {
     const where: Prisma.TripWhereInput = {
       members: { some: { userId } },
       status,

@@ -44,8 +44,19 @@ test("session, concurrent trip creation, isolation and logout", async (t) => {
   await call("/health/live", 200);
   await call("/health/ready", 200);
   await call("/me", 401);
+  await call("/trips", 401);
   await call("/auth/register", 403, {});
   await call("/auth/csrf", 200);
+  const denied = await call(
+    "/auth/register",
+    403,
+    {},
+    { origin: "https://other.example" },
+  );
+  assert.equal(denied.error.code, "CSRF_INVALID");
+  const invalid = await call("/auth/register", 422, { unknown: true });
+  assert.equal(invalid.error.code, "VALIDATION_ERROR");
+  assert.ok(invalid.error.details.fields.length);
   const login = {
     email: randomUUID() + "@example.com",
     password: randomUUID(),
