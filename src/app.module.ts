@@ -1,4 +1,5 @@
 import { ItineraryModule } from "./modules/itinerary/itinerary.module";
+import { FinanceModule } from "./modules/finance/finance.module";
 import { MembershipModule } from "./modules/membership/membership.module";
 import { Module } from "@nestjs/common";
 import { APP_GUARD, APP_FILTER } from "@nestjs/core";
@@ -14,6 +15,7 @@ import { HealthModule } from "./modules/health/health.module";
   imports: [
     DatabaseModule,
     ItineraryModule,
+    FinanceModule,
     MembershipModule,
     AuthModule,
     TripsModule,
