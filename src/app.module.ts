@@ -1,3 +1,4 @@
+import { NotificationsModule } from "./modules/notifications/notifications.module";
 import { ItineraryModule } from "./modules/itinerary/itinerary.module";
 import { FinanceModule } from "./modules/finance/finance.module";
 import { MembershipModule } from "./modules/membership/membership.module";
@@ -14,6 +15,7 @@ import { HealthModule } from "./modules/health/health.module";
 @Module({
   imports: [
     DatabaseModule,
+    NotificationsModule,
     ItineraryModule,
     FinanceModule,
     MembershipModule,
