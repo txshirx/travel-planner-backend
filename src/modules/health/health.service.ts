@@ -26,6 +26,7 @@ export class HealthService {
     try {
       await this.db.session.count({ take: 1 });
       await this.db.trip.count({ take: 1 });
+      await this.db.reminder.count({ take: 1 });
     } catch {
       throw new ServiceUnavailableException();
     }
