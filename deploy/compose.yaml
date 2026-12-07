@@ -1,0 +1,75 @@
+name: planner-staging
+x-app: &app
+  image: ${API_IMAGE:?set API_IMAGE}
+  restart: unless-stopped
+  environment:
+    NODE_ENV: production
+    APP_ORIGIN: https://${STAGE_HOST:?set STAGE_HOST}
+    TRUST_PROXY: "1"
+    SWAGGER_ENABLED: "true"
+    CSRF_SECRET: ${CSRF_SECRET:?set CSRF_SECRET}
+    DATABASE_URL: postgresql://planner:${POSTGRES_PASSWORD:?set a hex password}@postgres:5432/planner
+    REDIS_HOST: redis
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: planner
+      POSTGRES_USER: planner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "planner"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes --appendfsync everysec --maxmemory-policy noeviction --maxmemory 256mb
+    restart: unless-stopped
+    volumes: [queue:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *app
+    profiles: [tools]
+    restart: "no"
+    command: ["npm","run","migrate"]
+  backend:
+    <<: *app
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  dispatcher:
+    <<: *app
+    command: ["node","dist/dispatcher.js"]
+  worker:
+    <<: *app
+    command: ["node","dist/worker.js"]
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["80:80","443:443"]
+    environment:
+      STAGE_HOST: ${STAGE_HOST:?set STAGE_HOST}
+      STAGE_HASH: ${STAGE_HASH:?set bcrypt hash}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - config:/config
+volumes:
+  pg:
+  queue:
+  certs:
+  config:
