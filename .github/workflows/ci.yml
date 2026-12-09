@@ -2,6 +2,7 @@ name: Backend
 on: [push, pull_request]
 permissions:
   contents: read
+  packages: write
 jobs:
   integration:
     runs-on: ubuntu-latest
@@ -30,3 +31,16 @@ jobs:
       - run: npm run migrate
       - run: npm test
       - run: docker build -t planner-api .
+
+      - name: Verify the full staging stack over HTTPS
+        run: bash deploy/ci.sh
+      - name: Publish tested image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA"
+          docker tag planner-api "$image"
+          docker push "$image"
+          docker inspect --format '{{index .RepoDigests 0}}' "$image" >> "$GITHUB_STEP_SUMMARY"
