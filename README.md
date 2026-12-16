@@ -1,5 +1,15 @@
 # Travel Planner · Backend
 
+## TF-1 · Модульная архитектура NestJS
+
+Входная точка API — `src/main.ts`. Корневой `AppModule` связывает модули auth, trips и health. В каждом модуле контроллер принимает HTTP-запрос и вызывает сервис. Входные модели auth и trips проверяет SchemaPipe. DatabaseModule предоставляет общий экземпляр Prisma в пределах процесса.
+
+В `src/common` находятся глобальные SessionGuard, CsrfGuard и ApiFilter. Декоратор @Public() отключает только проверку сессии. CSRF остаётся обязательным для операций записи.
+
+WorkerModule и DispatcherModule запускаются отдельно как Nest application contexts. В `src/modules/maintenance` планировщик регистрирует задачу через @InjectQueue, обработчик наследует WorkerHost.
+
+[Правила разработки и формат коммитов](AGENTS.md)
+
 NestJS, PostgreSQL 17 / Prisma, Redis и BullMQ. Node.js 24. [Целевая спецификация](contracts/implementation-spec-mvp.md).
 
 ## Запуск

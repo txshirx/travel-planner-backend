@@ -16,6 +16,7 @@
   "license": "UNLICENSED",
   "type": "commonjs",
   "dependencies": {
+    "@nestjs/bullmq": "^12.0.2",
     "@nestjs/common": "^11.2.14",
     "@nestjs/core": "^11.2.14",
     "@nestjs/platform-express": "^11.2.14",
