@@ -84,6 +84,13 @@ test(
         const op = routes.get(route);
         assert.ok(op, route);
         if (status < 300) {
+          if (op.requestBody) {
+            const input = op.requestBody.content["application/json"].schema;
+            assert.ok(
+              ajv.validate("contract" + input.$ref, body),
+              route + " " + ajv.errorsText(),
+            );
+          }
           pending.delete(route);
           assert.ok(op.responses[status], route);
         }
@@ -401,8 +408,16 @@ test(
     await A("DELETE", base, 204, undefined, v(2));
     await A("GET", base, 404);
     assert.deepEqual([...pending], []);
+    await C("POST", "/auth/register", 422, {
+      ...accounts[2],
+      name: "Тест",
+      password: "x",
+    });
     for (let i = 0; i < 10; i++)
-      await C("POST", "/auth/login", 401, { ...accounts[2], password: uuid() });
+      await C("POST", "/auth/login", 401, {
+        ...accounts[2],
+        password: i === 0 ? "x" : uuid(),
+      });
     await C("POST", "/auth/login", 429, accounts[2]);
     await db.attempt.deleteMany({
       where: {
