@@ -1,3 +1,7 @@
+import { NotificationsModule } from "./modules/notifications/notifications.module";
+import { ItineraryModule } from "./modules/itinerary/itinerary.module";
+import { FinanceModule } from "./modules/finance/finance.module";
+import { MembershipModule } from "./modules/membership/membership.module";
 import { Module } from "@nestjs/common";
 import { APP_GUARD, APP_FILTER } from "@nestjs/core";
 import { DatabaseModule } from "./infrastructure/database.module";
@@ -9,7 +13,16 @@ import { AuthModule } from "./modules/auth/auth.module";
 import { TripsModule } from "./modules/trips/trips.module";
 import { HealthModule } from "./modules/health/health.module";
 @Module({
-  imports: [DatabaseModule, AuthModule, TripsModule, HealthModule],
+  imports: [
+    DatabaseModule,
+    NotificationsModule,
+    ItineraryModule,
+    FinanceModule,
+    MembershipModule,
+    AuthModule,
+    TripsModule,
+    HealthModule,
+  ],
   providers: [
     RequestMiddleware,
     { provide: APP_GUARD, useClass: CsrfGuard },
