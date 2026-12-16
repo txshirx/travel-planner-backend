@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  email             String    @unique
+  name              String
+  passwordHash      String
+  preferredCurrency String    @default("RUB")
+  version           Int       @default(1)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  sessions          Session[]
+  memberships       Member[]
+}
+
+model Session {
+  hash      String   @id
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model Attempt {
+  id        String   @id @default(uuid())
+  subject   String
+  createdAt DateTime @default(now())
+
+  @@index([subject, createdAt])
+}
+
+model Trip {
+  id              String     @id @default(uuid()) @db.Uuid
+  title           String
+  destination     String
+  startDate       DateTime   @db.Date
+  endDate         DateTime   @db.Date
+  currencyCode    String
+  timezone        String
+  status          String     @default("draft")
+  version         Int        @default(1)
+  scheduleVersion Int        @default(1)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  members         Member[]
+  budget          Budget?
+  categories      Category[]
+}
+
+model Member {
+  id     String @id @default(uuid()) @db.Uuid
+  tripId String @db.Uuid
+  userId String @db.Uuid
+  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+  role   String
+
+  @@unique([tripId, userId])
+}
+
+model Budget {
+  tripId          String  @id @db.Uuid
+  trip            Trip    @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  version         Int     @default(1)
+  totalLimitMinor BigInt?
+}
+
+model Category {
+  id     String @id @default(uuid()) @db.Uuid
+  tripId String @db.Uuid
+  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  name   String
+
+  @@unique([tripId, name])
+}
+
+model Replay {
+  userId   String @db.Uuid
+  key      String @db.Uuid
+  digest   String
+  tripId   String @db.Uuid
+  response Json
+
+  @@id([userId, key])
+}
