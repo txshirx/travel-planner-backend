@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import { setupDocs } from "./swagger";
 import { NestFactory } from "@nestjs/core";
 import { NestExpressApplication } from "@nestjs/platform-express";
 import cookieParser from "cookie-parser";
@@ -23,6 +24,7 @@ export async function build() {
   const middleware = app.get(RequestMiddleware);
   app.use(middleware.use.bind(middleware));
   app.useBodyParser("json", { limit: "64kb" });
+  setupDocs(app);
   return app;
 }
 if (require.main === module)
