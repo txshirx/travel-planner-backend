@@ -29,6 +29,14 @@
                   "$ref": "#/components/schemas/CsrfResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -39,10 +47,25 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-type-name": "GetCsrf"
       }
     },
     "/auth/register": {
@@ -55,8 +78,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           }
         ],
         "responses": {
@@ -68,6 +93,14 @@
                   "$ref": "#/components/schemas/SessionResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -77,6 +110,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -91,7 +138,8 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-type-name": "Register"
       }
     },
     "/auth/login": {
@@ -104,8 +152,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           }
         ],
         "responses": {
@@ -117,6 +167,14 @@
                   "$ref": "#/components/schemas/SessionResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -126,6 +184,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -140,7 +212,8 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-type-name": "Login"
       }
     },
     "/auth/logout": {
@@ -153,13 +226,23 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           }
         ],
         "responses": {
           "204": {
-            "description": "Успешно"
+            "description": "Успешно",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
+            }
           },
           "default": {
             "description": "Ошибка",
@@ -169,9 +252,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "Logout"
       }
     },
     "/me": {
@@ -188,6 +286,14 @@
                   "$ref": "#/components/schemas/UserResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -198,9 +304,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetMe"
       },
       "patch": {
         "summary": "Изменить профиль.",
@@ -211,8 +332,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -221,7 +344,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
@@ -233,6 +357,14 @@
                   "$ref": "#/components/schemas/UserResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -242,6 +374,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -255,7 +401,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "UpdateMe"
       }
     },
     "/reference-data": {
@@ -272,6 +419,14 @@
                   "$ref": "#/components/schemas/ReferenceDataResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -282,9 +437,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetReferenceData"
       }
     },
     "/trips": {
@@ -297,8 +467,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -316,7 +488,13 @@
             "name": "status",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "draft",
+                "planning",
+                "in_progress",
+                "completed"
+              ]
             }
           }
         ],
@@ -329,6 +507,14 @@
                   "$ref": "#/components/schemas/TripPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -339,9 +525,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListTrips"
       },
       "post": {
         "summary": "Создать поездку.",
@@ -352,8 +553,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -362,7 +565,8 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "UUID одного действия. При повторе запроса оставьте тот же ключ и исходное тело."
           }
         ],
         "responses": {
@@ -374,6 +578,14 @@
                   "$ref": "#/components/schemas/TripResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -383,6 +595,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -396,7 +622,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "CreateTrip"
       }
     },
     "/trips/{tripId}": {
@@ -423,6 +650,14 @@
                   "$ref": "#/components/schemas/TripResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -433,9 +668,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetTrip"
       },
       "patch": {
         "summary": "Изменить параметры или статус.",
@@ -455,8 +705,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -465,7 +717,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
@@ -477,6 +730,14 @@
                   "$ref": "#/components/schemas/TripResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -486,6 +747,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -499,7 +774,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "UpdateTrip"
       },
       "delete": {
         "summary": "Удалить поездку.",
@@ -519,8 +795,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -529,12 +807,21 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
           "204": {
-            "description": "Успешно"
+            "description": "Успешно",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
+            }
           },
           "default": {
             "description": "Ошибка",
@@ -544,9 +831,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "DeleteTrip"
       }
     },
     "/trips/{tripId}/members": {
@@ -568,8 +870,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -587,7 +891,11 @@
             "name": "state",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "active",
+                "removed"
+              ]
             }
           },
           {
@@ -595,7 +903,11 @@
             "name": "role",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "organizer",
+                "participant"
+              ]
             }
           }
         ],
@@ -608,6 +920,14 @@
                   "$ref": "#/components/schemas/MemberPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -618,9 +938,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListMembers"
       }
     },
     "/trips/{tripId}/members/{memberId}": {
@@ -651,8 +986,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -661,12 +998,21 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
           "204": {
-            "description": "Успешно"
+            "description": "Успешно",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
+            }
           },
           "default": {
             "description": "Ошибка",
@@ -676,9 +1022,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "RemoveMember"
       }
     },
     "/trips/{tripId}/invitations": {
@@ -700,8 +1061,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -724,6 +1087,14 @@
                   "$ref": "#/components/schemas/InvitationPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -734,9 +1105,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListSentInvitations"
       },
       "post": {
         "summary": "Пригласить зарегистрированного пользователя.",
@@ -756,8 +1142,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           }
         ],
         "responses": {
@@ -769,6 +1157,14 @@
                   "$ref": "#/components/schemas/InvitationResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -778,6 +1174,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -791,7 +1201,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "Invite"
       }
     },
     "/trips/{tripId}/invitations/{invitationId}": {
@@ -822,8 +1233,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -832,12 +1245,21 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
           "204": {
-            "description": "Успешно"
+            "description": "Успешно",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
+            }
           },
           "default": {
             "description": "Ошибка",
@@ -847,9 +1269,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "RevokeInvitation"
       }
     },
     "/invitations": {
@@ -862,8 +1299,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -886,6 +1325,14 @@
                   "$ref": "#/components/schemas/InvitationPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -896,9 +1343,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListInvitations"
       }
     },
     "/invitations/{invitationId}/accept": {
@@ -920,8 +1382,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           }
         ],
         "responses": {
@@ -933,6 +1397,14 @@
                   "$ref": "#/components/schemas/MemberResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -943,9 +1415,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "AcceptInvitation"
       }
     },
     "/trips/{tripId}/schedule": {
@@ -972,6 +1459,14 @@
                   "$ref": "#/components/schemas/ScheduleResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -982,9 +1477,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetSchedule"
       }
     },
     "/trips/{tripId}/activities": {
@@ -1006,8 +1516,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -1035,7 +1547,8 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "true несовместимо с date."
           },
           {
             "in": "query",
@@ -1056,6 +1569,14 @@
                   "$ref": "#/components/schemas/ActivityPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1066,9 +1587,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListActivities"
       },
       "post": {
         "summary": "Добавить мероприятие.",
@@ -1088,8 +1624,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1098,7 +1636,8 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "UUID одного действия. При повторе запроса оставьте тот же ключ и исходное тело."
           }
         ],
         "responses": {
@@ -1110,6 +1649,14 @@
                   "$ref": "#/components/schemas/ActivityResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1119,6 +1666,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -1132,7 +1693,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "CreateActivity"
       }
     },
     "/trips/{tripId}/activities/{activityId}": {
@@ -1168,6 +1730,14 @@
                   "$ref": "#/components/schemas/ActivityResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1178,9 +1748,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetActivity"
       },
       "patch": {
         "summary": "Изменить мероприятие.",
@@ -1209,8 +1794,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1219,7 +1806,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
@@ -1231,6 +1819,14 @@
                   "$ref": "#/components/schemas/ActivityResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1240,6 +1836,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -1253,7 +1863,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "UpdateActivity"
       },
       "delete": {
         "summary": "Удалить мероприятие.",
@@ -1282,8 +1893,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1292,12 +1905,21 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
           "204": {
-            "description": "Успешно"
+            "description": "Успешно",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
+            }
           },
           "default": {
             "description": "Ошибка",
@@ -1307,9 +1929,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "DeleteActivity"
       }
     },
     "/trips/{tripId}/locations": {
@@ -1331,8 +1968,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -1359,7 +1998,16 @@
             "name": "activityCategory",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "transport",
+                "accommodation",
+                "food",
+                "sightseeing",
+                "entertainment",
+                "shopping",
+                "other"
+              ]
             }
           }
         ],
@@ -1372,6 +2020,14 @@
                   "$ref": "#/components/schemas/LocationPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1382,9 +2038,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListLocations"
       },
       "post": {
         "summary": "Сохранить локацию.",
@@ -1404,8 +2075,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1414,7 +2087,8 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "UUID одного действия. При повторе запроса оставьте тот же ключ и исходное тело."
           }
         ],
         "responses": {
@@ -1426,6 +2100,14 @@
                   "$ref": "#/components/schemas/LocationResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1435,6 +2117,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -1448,7 +2144,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "CreateLocation"
       }
     },
     "/trips/{tripId}/locations/{locationId}": {
@@ -1484,6 +2181,14 @@
                   "$ref": "#/components/schemas/LocationResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1494,9 +2199,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetLocation"
       },
       "patch": {
         "summary": "Изменить локацию.",
@@ -1525,8 +2245,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1535,7 +2257,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
@@ -1547,6 +2270,14 @@
                   "$ref": "#/components/schemas/LocationResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1556,6 +2287,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -1569,7 +2314,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "UpdateLocation"
       },
       "delete": {
         "summary": "Удалить локацию, сохранив мероприятия.",
@@ -1598,8 +2344,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1608,7 +2356,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           },
           {
             "in": "query",
@@ -1616,7 +2365,8 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "true только после подтверждения отвязки мероприятий."
           },
           {
             "in": "query",
@@ -1625,12 +2375,21 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Текущее значение Location.referencesVersion."
           }
         ],
         "responses": {
           "204": {
-            "description": "Успешно"
+            "description": "Успешно",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
+            }
           },
           "default": {
             "description": "Ошибка",
@@ -1640,9 +2399,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "DeleteLocation"
       }
     },
     "/trips/{tripId}/budget": {
@@ -1669,6 +2443,14 @@
                   "$ref": "#/components/schemas/BudgetResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1679,9 +2461,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetBudget"
       },
       "put": {
         "summary": "Установить или убрать общий лимит.",
@@ -1701,8 +2498,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1711,7 +2510,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           }
         ],
         "responses": {
@@ -1723,6 +2523,14 @@
                   "$ref": "#/components/schemas/BudgetResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1732,6 +2540,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -1745,7 +2567,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "SetBudget"
       }
     },
     "/trips/{tripId}/budget/categories": {
@@ -1767,8 +2590,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -1791,6 +2616,14 @@
                   "$ref": "#/components/schemas/BudgetCategoryPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1801,9 +2634,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListBudgetCategories"
       }
     },
     "/trips/{tripId}/expenses": {
@@ -1825,8 +2673,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -1885,6 +2735,14 @@
                   "$ref": "#/components/schemas/ExpensePage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1895,9 +2753,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListExpenses"
       },
       "post": {
         "summary": "Добавить расход.",
@@ -1917,8 +2790,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -1927,7 +2802,8 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "UUID одного действия. При повторе запроса оставьте тот же ключ и исходное тело."
           }
         ],
         "responses": {
@@ -1939,6 +2815,14 @@
                   "$ref": "#/components/schemas/ExpenseResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -1948,6 +2832,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -1961,7 +2859,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "CreateExpense"
       }
     },
     "/trips/{tripId}/expenses/{expenseId}": {
@@ -1997,6 +2896,14 @@
                   "$ref": "#/components/schemas/ExpenseResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -2007,9 +2914,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetExpense"
       },
       "patch": {
         "summary": "Изменить расход.",
@@ -2038,8 +2960,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -2048,7 +2972,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           },
           {
             "in": "header",
@@ -2057,7 +2982,8 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "UUID одного действия. При повторе запроса оставьте тот же ключ и исходное тело."
           }
         ],
         "responses": {
@@ -2069,6 +2995,14 @@
                   "$ref": "#/components/schemas/ExpenseResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -2078,6 +3012,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -2091,7 +3039,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "UpdateExpense"
       },
       "delete": {
         "summary": "Удалить расход.",
@@ -2120,8 +3069,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           },
           {
             "in": "header",
@@ -2130,7 +3081,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Версия изменяемого объекта до записи. При конфликте сервер вернёт 409."
           },
           {
             "in": "header",
@@ -2139,12 +3091,21 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "UUID одного действия. При повторе запроса оставьте тот же ключ и исходное тело."
           }
         ],
         "responses": {
           "204": {
-            "description": "Успешно"
+            "description": "Успешно",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
+            }
           },
           "default": {
             "description": "Ошибка",
@@ -2154,9 +3115,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "DeleteExpense"
       }
     },
     "/notifications": {
@@ -2169,8 +3145,10 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "maxLength": 2048
+            },
+            "description": "nextCursor предыдущей страницы с теми же фильтрами. На первой странице параметр пропускается."
           },
           {
             "in": "query",
@@ -2201,6 +3179,14 @@
                   "$ref": "#/components/schemas/NotificationPage"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -2211,9 +3197,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "ListNotifications"
       }
     },
     "/notifications/unread-count": {
@@ -2230,6 +3231,14 @@
                   "$ref": "#/components/schemas/UnreadCountResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -2240,9 +3249,24 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
-        }
+        },
+        "x-type-name": "GetUnreadCount"
       }
     },
     "/notifications/{notificationId}": {
@@ -2264,8 +3288,10 @@
             "name": "X-CSRF-Token",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Токен из data.csrfToken, полученный для текущей cookie."
           }
         ],
         "responses": {
@@ -2277,6 +3303,14 @@
                   "$ref": "#/components/schemas/NotificationResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -2286,6 +3320,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
               }
             }
           }
@@ -2299,7 +3347,8 @@
               }
             }
           }
-        }
+        },
+        "x-type-name": "MarkRead"
       }
     },
     "/health/live": {
@@ -2316,6 +3365,14 @@
                   "$ref": "#/components/schemas/HealthResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -2326,10 +3383,25 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-type-name": "Live"
       }
     },
     "/health/ready": {
@@ -2346,6 +3418,14 @@
                   "$ref": "#/components/schemas/HealthResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              }
             }
           },
           "default": {
@@ -2356,10 +3436,25 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Идентификатор запроса для диагностики."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "При 429 — пауза в секундах."
+              }
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-type-name": "Ready"
       }
     }
   },
@@ -2420,7 +3515,27 @@
               },
               "details": {
                 "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "message"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
               }
             },
             "additionalProperties": false,
@@ -3046,24 +4161,28 @@
           "startLocalTime": {
             "type": "string",
             "nullable": true,
-            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "HH:mm в часовом поясе поездки."
           },
           "endLocalTime": {
             "type": "string",
             "nullable": true,
-            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "HH:mm в часовом поясе поездки."
           },
           "startOffsetMinutes": {
             "type": "integer",
             "nullable": true,
             "minimum": -840,
-            "maximum": 840
+            "maximum": 840,
+            "description": "Смещение от UTC в минутах. Для неоднозначного локального времени необходимо выбрать смещение."
           },
           "endOffsetMinutes": {
             "type": "integer",
             "nullable": true,
             "minimum": -840,
-            "maximum": 840
+            "maximum": 840,
+            "description": "Смещение от UTC в минутах. Для неоднозначного локального времени необходимо выбрать смещение."
           },
           "locationId": {
             "type": "string",
@@ -3073,7 +4192,8 @@
           "plannedAmountMinor": {
             "type": "string",
             "nullable": true,
-            "pattern": "^(0|[1-9][0-9]{0,17})$"
+            "pattern": "^(0|[1-9][0-9]{0,17})$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "description": {
             "type": "string",
@@ -3178,24 +4298,28 @@
           "startLocalTime": {
             "type": "string",
             "nullable": true,
-            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "HH:mm в часовом поясе поездки."
           },
           "endLocalTime": {
             "type": "string",
             "nullable": true,
-            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "HH:mm в часовом поясе поездки."
           },
           "startOffsetMinutes": {
             "type": "integer",
             "nullable": true,
             "minimum": -840,
-            "maximum": 840
+            "maximum": 840,
+            "description": "Смещение от UTC в минутах. Для неоднозначного локального времени необходимо выбрать смещение."
           },
           "endOffsetMinutes": {
             "type": "integer",
             "nullable": true,
             "minimum": -840,
-            "maximum": 840
+            "maximum": 840,
+            "description": "Смещение от UTC в минутах. Для неоднозначного локального времени необходимо выбрать смещение."
           },
           "locationId": {
             "type": "string",
@@ -3205,7 +4329,8 @@
           "plannedAmountMinor": {
             "type": "string",
             "nullable": true,
-            "pattern": "^(0|[1-9][0-9]{0,17})$"
+            "pattern": "^(0|[1-9][0-9]{0,17})$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "description": {
             "type": "string",
@@ -3261,24 +4386,28 @@
           "startLocalTime": {
             "type": "string",
             "nullable": true,
-            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "HH:mm в часовом поясе поездки."
           },
           "endLocalTime": {
             "type": "string",
             "nullable": true,
-            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "HH:mm в часовом поясе поездки."
           },
           "startOffsetMinutes": {
             "type": "integer",
             "nullable": true,
             "minimum": -840,
-            "maximum": 840
+            "maximum": 840,
+            "description": "Смещение от UTC в минутах. Для неоднозначного локального времени необходимо выбрать смещение."
           },
           "endOffsetMinutes": {
             "type": "integer",
             "nullable": true,
             "minimum": -840,
-            "maximum": 840
+            "maximum": 840,
+            "description": "Смещение от UTC в минутах. Для неоднозначного локального времени необходимо выбрать смещение."
           },
           "locationId": {
             "type": "string",
@@ -3288,7 +4417,8 @@
           "plannedAmountMinor": {
             "type": "string",
             "nullable": true,
-            "pattern": "^(0|[1-9][0-9]{0,17})$"
+            "pattern": "^(0|[1-9][0-9]{0,17})$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "description": {
             "type": "string",
@@ -3550,7 +4680,8 @@
           "actualMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]*)$",
-            "maxLength": 64
+            "maxLength": 64,
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           }
         },
         "additionalProperties": false,
@@ -3582,23 +4713,27 @@
           "totalLimitMinor": {
             "type": "string",
             "nullable": true,
-            "pattern": "^(0|[1-9][0-9]{0,17})$"
+            "pattern": "^(0|[1-9][0-9]{0,17})$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "actualMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]*)$",
-            "maxLength": 64
+            "maxLength": 64,
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "remainingMinor": {
             "type": "string",
             "nullable": true,
             "pattern": "^(0|-?[1-9][0-9]*)$",
-            "maxLength": 64
+            "maxLength": 64,
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "overrunMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]*)$",
-            "maxLength": 64
+            "maxLength": 64,
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "usagePercent": {
             "type": "number",
@@ -3631,7 +4766,8 @@
           "totalLimitMinor": {
             "type": "string",
             "nullable": true,
-            "pattern": "^(0|[1-9][0-9]{0,17})$"
+            "pattern": "^(0|[1-9][0-9]{0,17})$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           }
         },
         "additionalProperties": false,
@@ -3664,7 +4800,8 @@
           },
           "amountMinor": {
             "type": "string",
-            "pattern": "^[1-9][0-9]{0,17}$"
+            "pattern": "^[1-9][0-9]{0,17}$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "currencyCode": {
             "type": "string",
@@ -3729,7 +4866,8 @@
         "properties": {
           "amountMinor": {
             "type": "string",
-            "pattern": "^[1-9][0-9]{0,17}$"
+            "pattern": "^[1-9][0-9]{0,17}$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "currencyCode": {
             "type": "string",
@@ -3767,7 +4905,8 @@
         "properties": {
           "amountMinor": {
             "type": "string",
-            "pattern": "^[1-9][0-9]{0,17}$"
+            "pattern": "^[1-9][0-9]{0,17}$",
+            "description": "Точная строка в минимальных единицах валюты. Для RUB 125050 означает 1 250,50 ₽."
           },
           "currencyCode": {
             "type": "string",
