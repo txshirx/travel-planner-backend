@@ -1,3 +1,4 @@
+import { ReminderProcessor, ReminderDispatcher } from "./reminders";
 import { Module } from "@nestjs/common";
 import { BullModule } from "@nestjs/bullmq";
 import { DatabaseModule } from "../../infrastructure/database.module";
@@ -7,15 +8,18 @@ import { MaintenanceScheduler } from "./maintenance.scheduler";
 @Module({
   imports: [
     BullModule.forRoot({ connection }),
-    BullModule.registerQueue({ name: "maintenance" }),
+    BullModule.registerQueue({ name: "maintenance" }, { name: "reminders" }),
   ],
   exports: [BullModule],
 })
 class QueueModule {}
 @Module({
   imports: [QueueModule, DatabaseModule],
-  providers: [MaintenanceProcessor],
+  providers: [MaintenanceProcessor, ReminderProcessor],
 })
 export class WorkerModule {}
-@Module({ imports: [QueueModule], providers: [MaintenanceScheduler] })
+@Module({
+  imports: [QueueModule, DatabaseModule],
+  providers: [MaintenanceScheduler, ReminderDispatcher],
+})
 export class DispatcherModule {}

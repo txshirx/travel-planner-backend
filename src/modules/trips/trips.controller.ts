@@ -1,3 +1,6 @@
+import { ContextParam, Context } from "../../common/trip-context";
+import { Patch, Delete, HttpCode } from "@nestjs/common";
+import { trip, TripPatchDto } from "./dto/trips.dto";
 import {
   Controller,
   Post,
@@ -33,5 +36,14 @@ export class TripsController {
     @Query(new SchemaPipe(filters)) query: ListTripsDto,
   ) {
     return this.trips.list(user.id, query);
+  }
+  @Patch(":tripId") edit(
+    @ContextParam("v") c: Context,
+    @Body(new SchemaPipe(trip)) data: TripPatchDto,
+  ) {
+    return this.trips.edit(c, data);
+  }
+  @Delete(":tripId") @HttpCode(204) remove(@ContextParam("v") c: Context) {
+    return this.trips.remove(c);
   }
 }

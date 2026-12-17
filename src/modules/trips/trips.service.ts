@@ -1,3 +1,6 @@
+import { Context, scoped, owner, check, bump } from "../../common/trip-context";
+import { TripPatchDto } from "./dto/trips.dto";
+import { pager } from "../../common/trip-context";
 import { Injectable } from "@nestjs/common";
 import { Member, Trip, Prisma } from "@prisma/client";
 import { digest, fail, ok } from "../../common/http";
@@ -38,7 +41,7 @@ export class TripsService {
       if (prior) {
         if (
           !(await tx.member.findFirst({
-            where: { userId, tripId: prior.tripId },
+            where: { userId, state: "active", tripId: prior.tripId },
           }))
         )
           fail(404, "NOT_FOUND");
@@ -78,7 +81,7 @@ export class TripsService {
     const trip = await this.db.trip.findFirst({
       where: {
         id,
-        members: { some: { userId } },
+        members: { some: { userId, state: "active" } },
       },
       include: { members: true },
     });
@@ -87,25 +90,51 @@ export class TripsService {
   }
 
   async list(userId: string, { limit, cursor, status }: ListTripsDto) {
+    const p = pager(
+      { uid: userId, tripId: "", id: "", operation: "GET /trips" },
+      { limit, cursor, ...(status ? { status } : {}) },
+    );
     const where: Prisma.TripWhereInput = {
-      members: { some: { userId } },
+      members: { some: { userId, state: "active" } },
       status,
     };
     if (
-      cursor &&
-      !(await this.db.trip.findFirst({ where: { ...where, id: cursor } }))
+      p.args.cursor &&
+      !(await this.db.trip.findFirst({
+        where: { ...where, id: p.args.cursor.id },
+      }))
     )
       fail(422, "INVALID_CURSOR");
     const rows = await this.db.trip.findMany({
       where,
       include: { members: true },
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-      take: limit + 1,
-      ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+      ...p.args,
     });
-    return {
-      items: rows.slice(0, limit).map((t) => dto(t, userId)),
-      nextCursor: rows.length > limit ? rows[limit - 1].id : null,
-    };
+    return p.result(rows.map((t) => dto(t, userId)));
+  }
+  edit(c: Context, data: TripPatchDto) {
+    return scoped(this.db, c, async (tx, me, t) => {
+      owner(me);
+      check(c, t);
+      return ok(
+        dto(
+          await tx.trip.update({
+            where: { id: t.id },
+            data: { ...data, version: bump },
+            include: { members: true },
+          }),
+          c.uid,
+        ),
+      );
+    });
+  }
+  remove(c: Context) {
+    return scoped(this.db, c, async (tx, me, t) => {
+      owner(me);
+      check(c, t);
+      await tx.replay.deleteMany({ where: { tripId: t.id } });
+      await tx.trip.delete({ where: { id: t.id } });
+    });
   }
 }

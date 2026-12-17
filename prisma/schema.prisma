@@ -38,30 +38,38 @@ model Attempt {
 }
 
 model Trip {
-  id              String     @id @default(uuid()) @db.Uuid
+  invitations     Invitation[]
+  activities      Activity[]
+  locations       Location[]
+  expenses        Expense[]
+  id              String       @id @default(uuid()) @db.Uuid
   title           String
   destination     String
-  startDate       DateTime   @db.Date
-  endDate         DateTime   @db.Date
+  startDate       DateTime     @db.Date
+  endDate         DateTime     @db.Date
   currencyCode    String
   timezone        String
-  status          String     @default("draft")
-  version         Int        @default(1)
-  scheduleVersion Int        @default(1)
-  createdAt       DateTime   @default(now())
-  updatedAt       DateTime   @updatedAt
+  status          String       @default("draft")
+  version         Int          @default(1)
+  scheduleVersion Int          @default(1)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
   members         Member[]
   budget          Budget?
   categories      Category[]
 }
 
 model Member {
-  id     String @id @default(uuid()) @db.Uuid
-  tripId String @db.Uuid
-  userId String @db.Uuid
-  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
-  user   User   @relation(fields: [userId], references: [id])
-  role   String
+  version   Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  state     String   @default("active")
+  id        String   @id @default(uuid()) @db.Uuid
+  tripId    String   @db.Uuid
+  userId    String   @db.Uuid
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id])
+  role      String
 
   @@unique([tripId, userId])
 }
@@ -74,10 +82,13 @@ model Budget {
 }
 
 model Category {
-  id     String @id @default(uuid()) @db.Uuid
-  tripId String @db.Uuid
-  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
-  name   String
+  version   Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  id        String   @id @default(uuid()) @db.Uuid
+  tripId    String   @db.Uuid
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  name      String
 
   @@unique([tripId, name])
 }
@@ -90,4 +101,110 @@ model Replay {
   response Json
 
   @@id([userId, key])
+}
+
+model Invitation {
+  id          String   @id @default(uuid()) @db.Uuid
+  version     Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+  tripId      String   @db.Uuid
+  trip        Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  recipientId String   @db.Uuid
+  status      String   @default("pending")
+  expiresAt   DateTime
+
+  @@index([recipientId, status])
+  @@index([tripId, recipientId])
+}
+
+model Location {
+  id                String     @id @default(uuid()) @db.Uuid
+  version           Int        @default(1)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @default(now()) @updatedAt
+  tripId            String     @db.Uuid
+  trip              Trip       @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  name              String
+  latitude          Float
+  longitude         Float
+  address           String?
+  description       String?
+  referencesVersion Int        @default(1)
+  activities        Activity[]
+
+  @@index([tripId])
+}
+
+model Activity {
+  id                 String    @id @default(uuid()) @db.Uuid
+  version            Int       @default(1)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @default(now()) @updatedAt
+  tripId             String    @db.Uuid
+  trip               Trip      @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  title              String
+  category           String
+  scheduledDate      String?
+  startLocalTime     String?
+  endLocalTime       String?
+  startOffsetMinutes Int?
+  endOffsetMinutes   Int?
+  startsAt           DateTime?
+  endsAt             DateTime?
+  locationId         String?   @db.Uuid
+  location           Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  plannedAmountMinor String?
+  description        String?
+  url                String?
+  status             String    @default("planned")
+  position           Int
+  reminder           Reminder?
+
+  @@index([tripId, scheduledDate, position])
+  @@index([locationId])
+}
+
+model Expense {
+  id                String   @id @default(uuid()) @db.Uuid
+  version           Int      @default(1)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+  tripId            String   @db.Uuid
+  trip              Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  amountMinor       BigInt
+  currencyCode      String
+  spentOn           String
+  description       String
+  payerMemberId     String   @db.Uuid
+  createdByMemberId String   @db.Uuid
+  categoryId        String   @db.Uuid
+
+  @@index([tripId, spentOn])
+  @@index([tripId, categoryId])
+}
+
+model Notification {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  tripId     String    @db.Uuid
+  type       String
+  resourceId String    @db.Uuid
+  createdAt  DateTime  @default(now())
+  readAt     DateTime?
+  dedup      String?   @unique
+
+  @@index([userId, createdAt, id])
+  @@index([tripId])
+}
+
+model Reminder {
+  id         String   @id @default(uuid()) @db.Uuid
+  activityId String   @unique @db.Uuid
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  runAt      DateTime
+  state      String   @default("pending")
+  leaseUntil DateTime @default(now())
+
+  @@index([state, leaseUntil])
 }
